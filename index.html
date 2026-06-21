@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synapse-NN Docs</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+<div class="logo">Synapse-NN</div>
+
+<a href="#about">About</a>
+<a href="#matrix">Matrix</a>
+<a href="#dense">Dense</a>
+<a href="#activations">Activations</a>
+<a href="#examples">Examples</a>
+<a href="#more">More Examples</a>
+<a href="#creator">Creator</a>
+<a href="https://github.com/yashdeep7733/Synapse-nn" target="_blank">GitHub</a>
+</aside>
+
+<main class="content">
+
+<section class="hero">
+<h1>Synapse-NN</h1>
+<p>A minimal neural network library built to understand how deep learning works internally.</p>
+
+<div class="codebox">
+<pre>
+from synapse import Matrix, Dense
+
+x = Matrix([[1, 2]])
+layer = Dense(2, 4)
+
+output = layer.forward(x).relu()
+print(output)
+</pre>
+</div>
+</section>
+
+<section id="about" class="section">
+<h2>About the Library - version 0.1.1</h2>
+<p>
+Synapse-NN is designed for learning how neural networks work internally.
+It implements matrix operations, fully connected layers, and activation functions
+without using external ML libraries.
+</p>
+
+<p>
+It helps you understand:
+matrix multiplication, forward propagation, bias addition, and activation flow.
+</p>
+</section>
+
+<section id="matrix" class="section">
+<h2>Matrix Class</h2>
+
+<div class="card">
+<h3>Matrix Creation</h3><br>
+<p>
+The Matrix class is the core data structure of the library. It stores data as a 2D list
+and supports mathematical operations like addition, subtraction, and multiplication.
+</p><br>
+
+<div class="codebox">
+<pre>
+Matrix([[1, 2], [3, 4]])
+</pre>
+</div>
+<br>
+<p>
+Example use case:
+initializing dataset inputs or weights manually.
+</p>
+</div>
+
+<div class="card">
+<h3>Shape Property</h3><br>
+<p>
+The shape property returns the size of the matrix in terms of rows and columns.
+It is important for validating matrix operations like dot product.
+</p><br>
+
+<div class="codebox">
+<pre>
+x.shape
+</pre>
+</div>
+<br>
+<p>
+Example output:
+(2, 3)
+</p>
+</div>
+
+<div class="card">
+<h3>Addition</h3><br>
+<p>
+Matrix addition performs element-wise addition.
+Both matrices must have the same shape.
+</p><br>
+
+<div class="codebox">
+<pre>
+A + B
+</pre>
+</div>
+<br>
+<p>
+Example:
+A = [[1,2], B = [[3,4]]
+Result = [[4,6]]
+</p>
+</div>
+
+<div class="card">
+<h3>Subtraction</h3><br>
+<p>
+Element-wise subtraction between two matrices of equal shape.
+Used in gradient-like computations.
+</p><br>
+
+<div class="codebox">
+<pre>
+A - B
+</pre>
+</div>
+</div>
+
+<div class="card">
+<h3>Scalar Multiplication</h3><br>
+<p>
+Multiplies every element of the matrix by a scalar value.
+Useful for scaling weights or gradients.
+</p><br>
+
+<div class="codebox">
+<pre>
+A * 2
+2 * A
+</pre>
+</div>
+</div>
+
+<div class="card">
+<h3>Dot Product</h3><br>
+<p>
+This is the most important operation in neural networks.
+It performs matrix multiplication between two matrices.
+Used in Dense layers for forward propagation.
+</p><br>
+
+<div class="codebox">
+<pre>
+A.dot(B)
+</pre>
+</div>
+<br>
+<p>
+Example:
+Input × Weights = Output
+</p>
+</div>
+
+<div class="card">
+<h3>Transpose</h3><br>
+<p>
+Swaps rows and columns of a matrix.
+Used to align dimensions for multiplication.
+</p><br>
+
+<div class="codebox">
+<pre>
+A.transpose()
+</pre>
+</div>
+</div>
+
+</section>
+
+<section id="dense" class="section">
+<h2>Dense Layer</h2><br>
+
+<div class="card">
+<h3>What is Dense Layer</h3>
+<p>
+A Dense layer is a fully connected neural network layer where every input neuron
+is connected to every output neuron.
+</p><br>
+</div>
+
+<div class="card">
+<h3>Initialization</h3><br>
+<p>
+Creates a layer with random weights and zero biases.
+</p>
+<br>
+<div class="codebox">
+<pre>
+Dense(input_size, output_size)
+</pre>
+</div>
+</div>
+
+<div class="card">
+<h3>Forward Pass</h3><br>
+<p>
+Computes output using:
+output = input · weights + bias
+</p><br>
+
+<div class="codebox">
+<pre>
+layer.forward(x)
+</pre>
+</div>
+<br>
+<p>
+This is the core computation step of a neural network.
+</p>
+</div>
+
+</section>
+
+<section id="activations" class="section">
+<h2>Activation Functions</h2>
+
+<div class="card">
+<h3>ReLU</h3><br>
+<p>
+ReLU removes negative values and keeps positive values unchanged.
+It introduces non-linearity into the model.
+</p>
+<br>
+<div class="codebox">
+<pre>
+A.relu()
+</pre>
+</div>
+<br>
+<p>
+Example:
+[-2, 3, -1] → [0, 3, 0]
+</p>
+</div>
+
+<div class="card">
+<h3>Sigmoid</h3><br>
+<p>
+Maps values between 0 and 1.
+Used in binary classification problems.
+</p>
+<br>
+<div class="codebox">
+<pre>
+A.sigmoid()
+</pre>
+</div>
+</div>
+
+<div class="card">
+<h3>Tanh</h3><br>
+<p>
+Maps values between -1 and 1.
+Centered activation useful in hidden layers.
+</p><br>
+
+<div class="codebox">
+<pre>
+A.tanh()
+</pre>
+</div>
+</div>
+
+</section>
+
+<section id="examples" class="section">
+<h2>Basic Example</h2>
+
+<div class="codebox">
+<pre>
+from synapse import Matrix, Dense
+
+x = Matrix([[1, 2]])
+
+layer = Dense(2, 4)
+
+output = layer.forward(x).relu()
+
+print(output)
+</pre>
+</div>
+
+</section>
+
+<section id="more" class="section">
+<h2>More Examples</h2>
+
+<div class="card">
+<h3>Example 1: Simple Forward Pass</h3>
+<div class="codebox">
+<pre>
+x = Matrix([[2, 3]])
+layer = Dense(2, 2)
+print(layer.forward(x))
+</pre>
+</div>
+</div>
+
+<div class="card">
+<h3>Example 2: Activation Flow</h3>
+<div class="codebox">
+<pre>
+x = Matrix([[1, -2]])
+layer = Dense(2, 2)
+output = layer.forward(x).relu()
+print(output)
+</pre>
+</div>
+</div>
+
+<div class="card">
+<h3>Example 3: Matrix Operations</h3>
+<div class="codebox">
+<pre>
+A = Matrix([[1, 2]])
+B = Matrix([[3, 4]])
+
+print(A + B)
+print(A.dot(B.transpose()))
+</pre>
+</div>
+</div>
+
+</section>
+
+<section id="creator" class="section">
+<h2>Creator</h2>
+
+<div class="card">
+    <h3>About the Creator</h3>
+    <br>
+
+    <p>
+        Name: <b>Yashdeep</b>
+    </p>
+
+    <br>
+
+    <p>
+        Synapse-NN was created as a learning project to explore the foundations of
+        neural networks, matrix mathematics, and deep learning systems.
+        The long-term goal is to expand it into a complete educational neural network
+        framework featuring backpropagation, loss functions, optimizers, and model training.
+    </p>
+
+    <br>
+
+    <p><b>Current Version:</b> v0.1.1</p>
+    <p><b>Status:</b> Active Development</p>
+    <p><b>Project:</b> Synapse-NN</p>
+
+    <div class="creator-links">
+        <a href="https://github.com/yashdeep7733" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/yashdeep7733/" target="_blank">LinkedIn</a>
+        <a href="https://pypi.org/project/synapse-nn/" target="_blank">PyPI</a>
+    </div>
+</div>
+</section>
+
+</main>
+
+</body>
+</html>
