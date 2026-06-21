@@ -4,8 +4,6 @@ This repository contains the source code for the documentation website built usi
 
 Features
 
-* Modern developer-focused documentation design
-* Responsive layout for desktop and mobile devices
 * Matrix API documentation
 * Dense layer documentation
 * Activation function documentation
